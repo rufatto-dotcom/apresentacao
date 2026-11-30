@@ -1,0 +1,138 @@
+{
+    "proximo_id": 6,
+    "analistas": [
+        "Marina Costa",
+        "Rafael Duarte",
+        "Beatriz Lima"
+    ],
+    "incidentes": [
+        {
+            "id": 1,
+            "titulo": "Phishing com credenciais coletadas",
+            "descricao": "Campanha de e-mail imitando o portal de RH. Três colaboradores informaram login e senha.",
+            "ativos": [
+                "Conta de e-mail",
+                "Portal RH"
+            ],
+            "gravidade": "alta",
+            "status": "contido",
+            "analista": "Marina Costa",
+            "prazo": "2026-10-24",
+            "criado_em": "2026-10-20",
+            "historico": [
+                {
+                    "data": "2026-10-20",
+                    "autor": "Marina Costa",
+                    "acao": "Incidente registrado"
+                },
+                {
+                    "data": "2026-10-20",
+                    "autor": "Marina Costa",
+                    "acao": "Senhas das três contas redefinidas e sessões encerradas"
+                },
+                {
+                    "data": "2026-10-22",
+                    "autor": "Marina Costa",
+                    "acao": "Domínio do remetente bloqueado no gateway de e-mail"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Ransomware em servidor de arquivos",
+            "descricao": "Extensões alteradas na pasta compartilhada do financeiro. Servidor isolado da rede.",
+            "ativos": [
+                "SRV-ARQ-02",
+                "Compartilhamento Financeiro"
+            ],
+            "gravidade": "crítica",
+            "status": "em análise",
+            "analista": "Rafael Duarte",
+            "prazo": "2026-10-27",
+            "criado_em": "2026-10-25",
+            "historico": [
+                {
+                    "data": "2026-10-25",
+                    "autor": "Rafael Duarte",
+                    "acao": "Incidente registrado"
+                },
+                {
+                    "data": "2026-10-25",
+                    "autor": "Rafael Duarte",
+                    "acao": "Servidor desconectado da rede; backup de sexta validado"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Varredura de portas vinda de IP externo",
+            "descricao": "Firewall registrou 4 mil tentativas em 10 minutos contra a DMZ.",
+            "ativos": [
+                "Firewall borda",
+                "Servidor web DMZ"
+            ],
+            "gravidade": "média",
+            "status": "aberto",
+            "analista": "Beatriz Lima",
+            "prazo": "2026-10-30",
+            "criado_em": "2026-10-26",
+            "historico": [
+                {
+                    "data": "2026-10-26",
+                    "autor": "Beatriz Lima",
+                    "acao": "Incidente registrado"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "titulo": "Notebook corporativo extraviado",
+            "descricao": "Equipamento do comercial perdido em viagem. Disco com criptografia ativa.",
+            "ativos": [
+                "Notebook NB-0417"
+            ],
+            "gravidade": "baixa",
+            "status": "resolvido",
+            "analista": "Beatriz Lima",
+            "prazo": "2026-10-23",
+            "criado_em": "2026-10-18",
+            "historico": [
+                {
+                    "data": "2026-10-18",
+                    "autor": "Beatriz Lima",
+                    "acao": "Incidente registrado"
+                },
+                {
+                    "data": "2026-10-19",
+                    "autor": "Beatriz Lima",
+                    "acao": "Acesso remoto revogado e MDM acionado para bloqueio"
+                },
+                {
+                    "data": "2026-10-23",
+                    "autor": "Beatriz Lima",
+                    "acao": "Criptografia confirmada; caso encerrado"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "titulo": "Biblioteca com vulnerabilidade crítica em produção",
+            "descricao": "Dependência da API de pagamentos com CVE de execução remota publicada.",
+            "ativos": [
+                "API Pagamentos"
+            ],
+            "gravidade": "alta",
+            "status": "aberto",
+            "analista": "Rafael Duarte",
+            "prazo": "2026-11-02",
+            "criado_em": "2026-10-24",
+            "historico": [
+                {
+                    "data": "2026-10-24",
+                    "autor": "Rafael Duarte",
+                    "acao": "Incidente registrado"
+                }
+            ]
+        }
+    ]
+}
