@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exemplo de site · Sua Marca</title>
+<meta name="description" content="Página de exemplo: veja como o site do seu negócio pode ficar e converse com a gente para ter o seu.">
+<meta name="theme-color" content="#EEF2F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232346D8'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%23E8F26A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="faixa topo-in">
+    <a class="marca" href="#inicio" aria-label="Sua Marca, início">
+      <span class="marca-icone" aria-hidden="true"></span>Sua Marca
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="#areas">Áreas</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato" class="botao botao-pequeno">Fale com a gente</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <div class="faixa hero-in">
+      <div class="hero-texto">
+        <p class="selo">Exemplo de site</p>
+        <h1>Seu site pode começar aqui.</h1>
+        <p class="hero-sub">Esta página é uma demonstração. Os textos, as cores e as imagens viram os do seu negócio: tenha seu site conversando com a gente.</p>
+        <div class="acoes">
+          <a class="botao" href="#contato">Quero meu site</a>
+          <a class="botao botao-linha" href="#trabalhos">Ver exemplos</a>
+        </div>
+      </div>
+
+      <figure class="hero-maquete" id="maquete" data-estado="final">
+        <div class="tela tela-pc">
+          <img class="v-rascunho" src="/site/img/hero-rascunho.svg" alt="" width="960" height="640">
+          <img class="v-final" src="/site/img/hero-final.svg" alt="Maquete de um site de exemplo no computador" width="960" height="640">
+        </div>
+        <div class="tela tela-cel">
+          <img class="v-rascunho" src="/site/img/celular-rascunho.svg" alt="" width="300" height="600">
+          <img class="v-final" src="/site/img/celular-final.svg" alt="O mesmo site de exemplo no celular" width="300" height="600">
+        </div>
+        <figcaption class="alternar" role="group" aria-label="Ver a maquete">
+          <button type="button" data-ver="rascunho" aria-pressed="false">Rascunho</button>
+          <button type="button" data-ver="final" aria-pressed="true">Site pronto</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" id="areas">
+    <div class="faixa">
+      <div class="secao-cab">
+        <h2>Sites para cada tipo de negócio</h2>
+        <p>Alguns segmentos que atendemos. Se o seu não está aqui, a gente conversa do mesmo jeito.</p>
+      </div>
+      <ul class="areas">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4v10a3 3 0 0 0 6 0V4M12 4v24M22 28V4c-3 2-4 6-4 10h4"/></svg>
+          <h3>Restaurantes e cafés</h3>
+          <p>Cardápio, horário, localização e pedido pelo WhatsApp.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-10-6-10-14a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 8-10 14-10 14Z"/><path d="M11 15h3l2-3 2 6 2-3h2"/></svg>
+          <h3>Saúde e bem-estar</h3>
+          <p>Especialidades, equipe, convênios e agendamento.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M9 28h14M6 9h20M6 9l-3 8a3 3 0 0 0 6 0L6 9Zm20 0-3 8a3 3 0 0 0 6 0l-3-8Z"/></svg>
+          <h3>Advocacia e consultoria</h3>
+          <p>Áreas de atuação, artigos e um contato direto e discreto.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h22l-2 16H7L5 10Z"/><path d="M11 10V8a5 5 0 0 1 10 0v2"/></svg>
+          <h3>Lojas e comércio</h3>
+          <p>Vitrine de produtos, promoções e onde comprar.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h4M24 16h4M8 11v10M24 11v10M8 16h16"/></svg>
+          <h3>Academias e esportes</h3>
+          <p>Planos, modalidades, grade de horários e aula experimental.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V13l9-7 9 7v14"/><path d="M13 27v-8h6v8"/></svg>
+          <h3>Arquitetura e construção</h3>
+          <p>Portfólio de obras, processo de trabalho e orçamento.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao secao-trabalhos" id="trabalhos">
+    <div class="faixa">
+      <div class="secao-cab">
+        <h2>Trabalhos de demonstração</h2>
+        <p>Maquetes ilustrativas de como um site pode ficar em cada segmento. Os nomes e endereços são fictícios.</p>
+      </div>
+      <div class="galeria">
+        <figure class="destaque">
+          <img src="/site/img/restaurante.svg" alt="Maquete do site de exemplo de um restaurante" loading="lazy" width="960" height="640">
+          <figcaption><b>Cantina Exemplo</b><span>Restaurante</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/site/img/clinica.svg" alt="Maquete do site de exemplo de uma clínica" loading="lazy" width="960" height="640">
+          <figcaption><b>Clínica Exemplo</b><span>Saúde</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/site/img/advocacia.svg" alt="Maquete do site de exemplo de um escritório de advocacia" loading="lazy" width="960" height="640">
+          <figcaption><b>Exemplo Advogados</b><span>Advocacia</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/site/img/loja.svg" alt="Maquete do site de exemplo de uma loja" loading="lazy" width="960" height="640">
+          <figcaption><b>Loja Exemplo</b><span>Comércio</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/site/img/academia.svg" alt="Maquete do site de exemplo de uma academia" loading="lazy" width="960" height="640">
+          <figcaption><b>Exemplo Fit</b><span>Academia</span></figcaption>
+        </figure>
+        <figure class="destaque">
+          <img src="/site/img/arquitetura.svg" alt="Maquete do site de exemplo de um estúdio de arquitetura" loading="lazy" width="960" height="640">
+          <figcaption><b>Estúdio Exemplo</b><span>Arquitetura</span></figcaption>
+        </figure>
+        <a class="proximo" href="#contato">
+          <span class="proximo-moldura" aria-hidden="true"></span>
+          <b>O próximo pode ser o seu</b>
+          <span>Conte o que você precisa e montamos a primeira versão.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="como-funciona">
+    <div class="faixa">
+      <div class="secao-cab">
+        <h2>Como funciona</h2>
+        <p>Do primeiro contato ao site no ar, você acompanha cada etapa.</p>
+      </div>
+      <ol class="passos">
+        <li><h3>Conversa</h3><p>Você conta o que faz, para quem e o que o site precisa resolver.</p></li>
+        <li><h3>Proposta</h3><p>Montamos a estrutura das páginas, o prazo e o valor.</p></li>
+        <li><h3>Criação</h3><p>Desenhamos e construímos o site, e você revisa antes de publicar.</p></li>
+        <li><h3>No ar</h3><p>Publicamos no seu domínio e seguimos cuidando da manutenção.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="faixa contato-in">
+      <h2>Tenha seu site. Comece conversando com a gente.</h2>
+      <p>Conte um pouco sobre o seu negócio e respondemos com uma proposta.</p>
+      <div class="acoes">
+        <a class="botao botao-escuro" id="link-whatsapp" href="#contato">WhatsApp <span data-campo="whatsapp">(00) 00000-0000</span></a>
+        <a class="botao botao-linha-escuro" id="link-email" href="#contato">E-mail <span data-campo="email">contato@seudominio.com.br</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="faixa rodape-in">
+    <span>© <span id="ano"></span> Sua Marca. Conteúdo de exemplo.</span>
+    <span class="assinatura">
+      Desenvolvido por
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 L16 10 L22 20 L28 8 L36 30 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <b>NorthStack</b>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Preencha para ativar os botões de contato (deixe vazio para manter o texto de exemplo).
+  const CONTATO = { whatsapp: "", email: "" }; // ex.: whatsapp: "5511999999999", email: "contato@empresa.com.br"
+
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  if (CONTATO.whatsapp) {
+    const n = CONTATO.whatsapp.replace(/\D/g, "");
+    document.getElementById("link-whatsapp").href = "https://wa.me/" + n;
+    document.querySelector('[data-campo="whatsapp"]').textContent = n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  }
+  if (CONTATO.email) {
+    document.getElementById("link-email").href = "mailto:" + CONTATO.email;
+    document.querySelector('[data-campo="email"]').textContent = CONTATO.email;
+  }
+
+  // menu no celular
+  const btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
+  btn.addEventListener("click", () => {
+    const aberto = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!aberto));
+    btn.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
+    menu.classList.toggle("aberto", !aberto);
+  });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("aberto"); btn.setAttribute("aria-expanded", "false"); } });
+
+  // maquete: rascunho -> site pronto
+  const maquete = document.getElementById("maquete");
+  const botoes = maquete.querySelectorAll("[data-ver]");
+  const ver = estado => {
+    maquete.dataset.estado = estado;
+    botoes.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ver === estado)));
+  };
+  botoes.forEach(b => b.addEventListener("click", () => ver(b.dataset.ver)));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    ver("rascunho");
+    setTimeout(() => ver("final"), 900);
+  }
+</script>
+</body>
+</html>

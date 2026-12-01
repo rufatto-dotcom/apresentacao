@@ -1,6 +1,7 @@
 """Apresentacao: um unico app que serve os dois sistemas.
 
-  /              -> pagina inicial com os dois botoes
+  /              -> site de exemplo (landing page de demonstracao)
+  /projetos/     -> pagina com os dois botoes (trabalho da faculdade)
   /cyberdesk/    -> CyberDesk (front-end estatico, dados no localStorage)
   /serverpulse/  -> ServerPulse (dashboard + API em /api/*)
 
@@ -115,7 +116,17 @@ def consulta(sql, *args):
 
 @app.get("/")
 def home():
-    return send_from_directory(HERE, "index.html")
+    return send_from_directory(os.path.join(HERE, "site"), "index.html")
+
+
+@app.get("/site/<path:arquivo>")
+def site(arquivo):
+    return send_from_directory(os.path.join(HERE, "site"), arquivo)
+
+
+@app.get("/projetos/")
+def projetos():
+    return send_from_directory(HERE, "projetos.html")
 
 
 @app.get("/serverpulse/")

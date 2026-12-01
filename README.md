@@ -1,10 +1,11 @@
 # Projetos – CyberDesk e ServerPulse
 
-Um único app Flask que serve os dois sistemas:
+Um único app Flask que serve o site de exemplo e os dois sistemas:
 
 | Rota | Sistema |
 |---|---|
-| `/` | Página inicial com os dois botões |
+| `/` | Site de exemplo (landing page de demonstração, arquivos em `site/`) |
+| `/projetos/` | Página com os dois botões do trabalho da faculdade |
 | `/cyberdesk/` | CyberDesk – gestão de incidentes (dados no navegador) |
 | `/serverpulse/` | ServerPulse – dashboard de monitoramento (API em `/api/*`) |
 
