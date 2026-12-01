@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -47,12 +47,12 @@
 
       <figure class="hero-maquete" id="maquete" data-estado="final">
         <div class="tela tela-pc">
-          <img class="v-rascunho" src="/site/img/hero-rascunho.svg" alt="" width="960" height="640">
-          <img class="v-final" src="/site/img/hero-final.svg" alt="Maquete de um site de exemplo no computador" width="960" height="640">
+          <img class="v-rascunho" src="img/hero-rascunho.svg" alt="" width="960" height="640">
+          <img class="v-final" src="img/hero-final.svg" alt="Maquete de um site de exemplo no computador" width="960" height="640">
         </div>
         <div class="tela tela-cel">
-          <img class="v-rascunho" src="/site/img/celular-rascunho.svg" alt="" width="300" height="600">
-          <img class="v-final" src="/site/img/celular-final.svg" alt="O mesmo site de exemplo no celular" width="300" height="600">
+          <img class="v-rascunho" src="img/celular-rascunho.svg" alt="" width="300" height="600">
+          <img class="v-final" src="img/celular-final.svg" alt="O mesmo site de exemplo no celular" width="300" height="600">
         </div>
         <figcaption class="alternar" role="group" aria-label="Ver a maquete">
           <button type="button" data-ver="rascunho" aria-pressed="false">Rascunho</button>
@@ -111,27 +111,27 @@
       </div>
       <div class="galeria">
         <figure class="destaque">
-          <img src="/site/img/restaurante.svg" alt="Maquete do site de exemplo de um restaurante" loading="lazy" width="960" height="640">
+          <img src="img/restaurante.svg" alt="Maquete do site de exemplo de um restaurante" loading="lazy" width="960" height="640">
           <figcaption><b>Cantina Exemplo</b><span>Restaurante</span></figcaption>
         </figure>
         <figure>
-          <img src="/site/img/clinica.svg" alt="Maquete do site de exemplo de uma clínica" loading="lazy" width="960" height="640">
+          <img src="img/clinica.svg" alt="Maquete do site de exemplo de uma clínica" loading="lazy" width="960" height="640">
           <figcaption><b>Clínica Exemplo</b><span>Saúde</span></figcaption>
         </figure>
         <figure>
-          <img src="/site/img/advocacia.svg" alt="Maquete do site de exemplo de um escritório de advocacia" loading="lazy" width="960" height="640">
+          <img src="img/advocacia.svg" alt="Maquete do site de exemplo de um escritório de advocacia" loading="lazy" width="960" height="640">
           <figcaption><b>Exemplo Advogados</b><span>Advocacia</span></figcaption>
         </figure>
         <figure>
-          <img src="/site/img/loja.svg" alt="Maquete do site de exemplo de uma loja" loading="lazy" width="960" height="640">
+          <img src="img/loja.svg" alt="Maquete do site de exemplo de uma loja" loading="lazy" width="960" height="640">
           <figcaption><b>Loja Exemplo</b><span>Comércio</span></figcaption>
         </figure>
         <figure>
-          <img src="/site/img/academia.svg" alt="Maquete do site de exemplo de uma academia" loading="lazy" width="960" height="640">
+          <img src="img/academia.svg" alt="Maquete do site de exemplo de uma academia" loading="lazy" width="960" height="640">
           <figcaption><b>Exemplo Fit</b><span>Academia</span></figcaption>
         </figure>
         <figure class="destaque">
-          <img src="/site/img/arquitetura.svg" alt="Maquete do site de exemplo de um estúdio de arquitetura" loading="lazy" width="960" height="640">
+          <img src="img/arquitetura.svg" alt="Maquete do site de exemplo de um estúdio de arquitetura" loading="lazy" width="960" height="640">
           <figcaption><b>Estúdio Exemplo</b><span>Arquitetura</span></figcaption>
         </figure>
         <a class="proximo" href="#contato">
@@ -140,6 +140,10 @@
           <span>Conte o que você precisa e montamos a primeira versão.</span>
         </a>
       </div>
+      <p class="dica-arrastar" aria-hidden="true">
+        <svg viewBox="0 0 34 12"><path d="M1 6h31M27 1l5 5-5 5"/></svg>
+        Arraste para ver mais exemplos
+      </p>
     </div>
   </section>
 
@@ -206,7 +210,10 @@
     btn.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
     menu.classList.toggle("aberto", !aberto);
   });
-  menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("aberto"); btn.setAttribute("aria-expanded", "false"); } });
+  const fecharMenu = () => { menu.classList.remove("aberto"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Abrir menu"); };
+  menu.addEventListener("click", e => { if (e.target.closest("a")) fecharMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); btn.focus(); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".topo")) fecharMenu(); });
 
   // maquete: rascunho -> site pronto
   const maquete = document.getElementById("maquete");
