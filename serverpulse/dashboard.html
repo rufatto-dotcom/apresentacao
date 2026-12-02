@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>ServerPulse</title>
+    <script src="chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg: #e8e9e9;
+            --panel: #f5f5f4;
+            --ink: #1c1f21;
+            --mute: #697075;
+            --line: #cdd0d1;
+            --accent: #37434c;
+            --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.5 var(--font)
+        }
+
+        header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        header h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 600
+        }
+
+        header p {
+            margin: 0;
+            color: var(--mute);
+            flex: 1
+        }
+
+        a.voltar {
+            color: var(--mute);
+            text-decoration: none;
+            font-size: 18px;
+            line-height: 1;
+            padding: 4px 6px;
+            margin-left: -6px
+        }
+
+        a.voltar:hover {
+            color: var(--ink)
+        }
+
+        .rolagem {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch
+        }
+
+        h2 select {
+            margin-left: 6px;
+            font-weight: 400;
+            font-size: 13px;
+            padding: 3px 6px
+        }
+
+        select {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 6px 9px;
+            border-radius: 2px;
+            font: inherit
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1px;
+            background: var(--line);
+            margin: 20px 28px;
+            border: 1px solid var(--line)
+        }
+
+        .kpis div {
+            background: var(--panel);
+            padding: 14px 16px
+        }
+
+        .kpis b {
+            display: block;
+            font-size: 24px;
+            font-weight: 500
+        }
+
+        .kpis span {
+            color: var(--mute);
+            font-size: 12px
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+            gap: 20px;
+            padding: 0 28px 28px
+        }
+
+        section {
+            background: var(--panel);
+            padding: 16px 18px;
+            min-width: 0
+        }
+
+        h2 {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 10px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th {
+            text-align: left;
+            color: var(--mute);
+            font-weight: 500
+        }
+
+        th,
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .off {
+            font-weight: 600;
+            text-decoration: underline
+        }
+
+        canvas {
+            max-height: 230px
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px 12px;
+                padding: max(14px, env(safe-area-inset-top)) 14px 14px
+            }
+
+            header p {
+                order: 3;
+                flex-basis: 100%;
+                font-size: 13px
+            }
+
+            #janela {
+                margin-left: auto;
+                font-size: 16px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, 1fr);
+                margin: 14px
+            }
+
+            .kpis div {
+                padding: 12px
+            }
+
+            .kpis b {
+                font-size: 20px
+            }
+
+            .grade {
+                gap: 14px;
+                padding: 0 14px max(20px, env(safe-area-inset-bottom))
+            }
+
+            section {
+                padding: 14px 12px
+            }
+
+            table {
+                font-size: 13px
+            }
+
+            th,
+            td {
+                padding: 6px 5px
+            }
+
+            #ev td:first-child {
+                white-space: nowrap
+            }
+
+            canvas {
+                max-height: 210px
+            }
+        }
+
+        @media (min-width: 400px) and (max-width: 640px) {
+            .kpis {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="voltar" href="/" aria-label="Voltar para os projetos">←</a>
+        <h1>ServerPulse</h1>
+        <p id="atualizado"></p>
+        <select id="janela" aria-label="Janela de tempo">
+            <option value="1">Última hora</option>
+            <option value="6">Últimas 6 horas</option>
+            <option value="24" selected>Últimas 24 horas</option>
+        </select>
+    </header>
+    <div class="kpis" id="kpis"></div>
+    <div class="grade">
+        <section>
+            <h2>Servidores agora</h2>
+            <div class="rolagem"><table id="srv"></table></div>
+        </section>
+        <section>
+            <h2>CPU média por servidor (%)</h2><canvas id="cCpu"></canvas>
+        </section>
+        <section>
+            <h2>Horários de pico (CPU média por hora do dia)</h2><canvas id="cPico"></canvas>
+        </section>
+        <section>
+            <h2>Evolução da memória <select id="selSrv" aria-label="Servidor"></select></h2><canvas id="cMem"></canvas>
+        </section>
+        <section>
+            <h2>Alertas por servidor</h2><canvas id="cAlert"></canvas>
+        </section>
+        <section>
+            <h2>Últimos eventos</h2>
+            <div class="rolagem"><table id="ev"></table></div>
+        </section>
+    </div>
+    <script>
+        const $ = s => document.querySelector(s), G = {};
+        const get = u => fetch(u).then(r => r.json());
+        const cor = ["#37434c", "#8b9499", "#b4b9bc"];
+        function grafico(id, tipo, rot, dados, nome) {
+            G[id]?.destroy();
+            G[id] = new Chart($(id), {
+                type: tipo, data: { labels: rot, datasets: [{ label: nome, data: dados, backgroundColor: "#8b9499", borderColor: "#37434c", tension: .3, pointRadius: 0 }] },
+                options: { maintainAspectRatio: true, aspectRatio: innerWidth < 640 ? 1.6 : 2, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: "#cdd0d1" } }, x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 8 } } } }
+            });
+        }
+        async function atualizar() {
+            const h = $("#janela").value, q = u => get(`${u}?horas=${h}`);
+            const [k, srv, top, pico, al, ev] = await Promise.all([q("/api/kpis"), get("/api/servers"), q("/api/queries/top-cpu"), q("/api/queries/horarios-pico"), q("/api/queries/alertas"), get("/api/events")]);
+            $("#kpis").innerHTML = [["Disponibilidade", k.disponibilidade + "%"], ["Latência média", k.latencia_media + " ms"], ["Alertas", k.alertas],
+            ["CPU média", k.cpu_media + "%"], ["Memória média", k.mem_media + "%"], ["Indisponível", k.indisponibilidade_min + " min"]]
+                .map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join("");
+            $("#srv").innerHTML = "<tr><th>Servidor</th><th>CPU</th><th>RAM</th><th>Disco</th><th>Latência</th></tr>" +
+                srv.map(s => `<tr><td class="${s.up ? "" : "off"}">${s.server}${s.up ? "" : " (fora)"}</td><td>${s.cpu.toFixed(0)}%</td><td>${s.mem.toFixed(0)}%</td><td>${s.disk.toFixed(0)}%</td><td>${s.lat == null ? "-" : s.lat.toFixed(0) + " ms"}</td></tr>`).join("");
+            $("#ev").innerHTML = ev.map(e => `<tr><td>${e.ts.slice(5, 16)}</td><td>${e.server}</td><td>${e.msg}</td></tr>`).join("");
+            grafico("#cCpu", "bar", top.map(x => x.server), top.map(x => x.media), "CPU %");
+            grafico("#cPico", "line", pico.map(x => x.hora + "h"), pico.map(x => x.cpu), "CPU %");
+            grafico("#cAlert", "bar", al.map(x => x.server), al.map(x => x.alertas), "Alertas");
+            if (!$("#selSrv").options.length) $("#selSrv").innerHTML = srv.map(s => `<option>${s.server}</option>`).join("");
+            const mem = await q(`/api/queries/memoria/${$("#selSrv").value}`);
+            grafico("#cMem", "line", mem.map(x => x.hora), mem.map(x => x.mem), "Memória %");
+            $("#atualizado").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR");
+        }
+        $("#janela").onchange = $("#selSrv").onchange = atualizar;
+        atualizar(); setInterval(atualizar, 15000);
+    </script>
+</body>
+
+</html>
