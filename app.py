@@ -1,7 +1,7 @@
 """Apresentacao: um unico app que serve os dois sistemas.
 
   /              -> pagina inicial com os dois botoes
-  /cyberdesk/    -> CyberDesk (front-end estatico, dados no localStorage)
+  /cyberdesk/    -> CyberDesk (host que le NDJSON por offset e consolida no SQLite; ver cyberdesk/host.py)
   /serverpulse/  -> ServerPulse (dashboard + API em /api/*)
 
 Rodar:  pip install -r requirements.txt && python app.py
@@ -13,6 +13,8 @@ import math, os, random, socket, sqlite3, threading, time
 from datetime import datetime, timedelta
 import psutil
 from flask import Flask, jsonify, request, send_from_directory
+
+from cyberdesk import host as cyberdesk
 
 DB = os.environ.get("SP_DB", "serverpulse.db")
 INTERVALO = int(os.environ.get("SP_INTERVALO", "60"))  # segundos entre coletas
@@ -124,12 +126,6 @@ def serverpulse(arquivo="dashboard.html"):
     return send_from_directory(os.path.join(HERE, "serverpulse"), arquivo)
 
 
-@app.get("/cyberdesk/")
-@app.get("/cyberdesk/<path:arquivo>")
-def cyberdesk(arquivo="index.html"):
-    return send_from_directory(os.path.join(HERE, "cyberdesk"), arquivo)
-
-
 @app.post("/api/ingest")
 def ingest():
     """Agentes externos enviam metricas aqui (usado quando rodar na Railway)."""
@@ -191,6 +187,9 @@ def eventos():
 
 init()
 threading.Thread(target=coletor, daemon=True).start()
+
+app.register_blueprint(cyberdesk.bp)
+cyberdesk.iniciar()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
